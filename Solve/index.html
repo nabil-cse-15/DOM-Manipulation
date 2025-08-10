@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Manipulation Practice</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        #output {
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            background-color: #f9f9f9;
+        }
+
+        .item {
+            color: blue;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>DOM Manipulation Practice</h1>
+    <button id="changeColor" onclick="myFunction1()">Change Background Color</button>
+
+    <button id="addItem" onclick="myFunction2()">Add List Item</button>
+    <button id="removeItem" onclick=" myFunction3()">Remove Last Item</button>
+    <button id="displayMessage" onclick="myFunction4()">Display Message</button>
+
+    <ul id="itemList">
+        <li class="item">Item 1</li>
+        <li class="item">Item 2</li>
+        <li class="item">Item 3</li>
+    </ul>
+
+    <input type="text" id="userInput" placeholder="Enter some text" />
+    <button id="updateInput" onclick="updateInput()">Update Input Value</button>
+
+    <div id="output">Output will be displayed here.</div>
+
+    <script>
+        function myFunction1() {
+            document.body.style.backgroundColor = "yellow";
+        }
+
+        function myFunction2() {
+            let item = document.createElement("li");
+            let text = document.createTextNode("New item");
+            item.appendChild(text);
+            document.getElementById("itemList").appendChild(item);
+        }
+        function myFunction3() {
+            const list = document.getElementById("itemList");
+            list.removeChild(list.lastElementChild);
+        }
+         function myFunction4(){
+            var outputDiv = document.getElementById("output");
+            outputDiv.textContent = "Hello! this is your massage";
+         }
+        function updateInput(){
+            var userInput = document.getElementById("userInput");
+            var outputDiv = document.getElementById("output");
+            outputDiv.textContent = userInput.value;
+        }
+    </script>
+</body>
+
+</html>
